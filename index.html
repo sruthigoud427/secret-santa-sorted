@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secret Santa, Sorted</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>🎅 Secret Santa, Sorted</h1>
+        <p>Make Christmas gifting magical!</p>
+    </header>
+
+    <main>
+
+        <section class="welcome">
+            <h2>🎄 Let the Gift Exchange Begin!</h2>
+            <p>Create your own Secret Santa event and bring happiness to your friends.</p>
+        </section>
+
+        <section class="form-section">
+
+            <h2>Create Your Gift Exchange</h2>
+
+            <form id="santaForm">
+
+                <label for="eventName">Event Name</label>
+                <input type="text" id="eventName"
+                    placeholder="Example: Friends Christmas Party" required>
+
+                <label for="budget">Gift Budget (₹)</label>
+                <input type="number" id="budget"
+                    placeholder="Example: 500" min="1" required>
+
+                <label for="participant">Participant Name</label>
+                <input type="text" id="participant"
+                    placeholder="Enter a friend's name">
+
+                <button type="button" id="addButton">Add Participant</button>
+
+                <h3>Participants</h3>
+
+                <ul id="participantList">
+                    <li>No participants added yet.</li>
+                </ul>
+
+                <button type="submit" id="createButton">
+                    Create Gift Exchange 🎁
+                </button>
+
+            </form>
+
+            <p id="message"></p>
+
+            <!-- Generated Event Details -->
+            <section id="eventDetails" style="display: none;">
+
+                <h3>🎄 Your Event Details</h3>
+
+                <p><strong>Event ID:</strong></p>
+
+                <div class="event-id-box">
+                    <span id="eventIdDisplay"></span>
+                    <button type="button" id="copyEventId">Copy</button>
+                </div>
+
+                <h3>🔐 Participant Access Codes</h3>
+
+                <p class="info-text">
+                    Each participant has a unique access code.
+                    Keep these codes private.
+                </p>
+
+                <div id="accessCodeList"></div>
+
+            </section>
+
+            <!-- Secret Santa Reveal -->
+<div id="privateSection" style="display: none;">
+
+    <h3>🎅 Reveal Your Secret Santa</h3>
+
+    <label for="accessCodeInput">
+        Enter your unique access code:
+    </label>
+
+    <input
+        type="password"
+        id="accessCodeInput"
+        placeholder="Enter your access code"
+    >
+
+    <button type="button" id="revealButton">
+        Reveal My Recipient 🎁
+    </button>
+
+    <p id="revealResult"></p>
+
+</div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Made with ❤️ for Christmas | Secret Santa, Sorted</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

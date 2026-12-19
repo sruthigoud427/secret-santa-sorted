@@ -1,0 +1,37 @@
+
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+
+Description: Secret Santa Sorted Backend
+
+Globals:
+  Function:
+    Timeout: 10
+    Runtime: nodejs22.x
+
+  Api:
+    Cors:
+      AllowMethods: "'OPTIONS,POST'"
+      AllowHeaders: "'Content-Type'"
+      AllowOrigin: "'*'"
+
+Resources:
+  SecretSantaFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: hello-world/
+      Handler: app.lambdaHandler
+      Architectures:
+        - x86_64
+      Events:
+        CreateExchange:
+          Type: Api
+          Properties:
+            Path: /create
+            Method: post
+
+        RevealAssignment:
+          Type: Api
+          Properties:
+            Path: /reveal
+            Method: post
