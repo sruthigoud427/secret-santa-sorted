@@ -14,7 +14,8 @@ The backend is built using AWS Lambda and tested locally using AWS SAM CLI.
 
 - Create a Secret Santa event.
 - Set an event name and gift budget.
-- Add and manage participants.
+- Add participants to the gift exchange.
+- Remove participants before creating the exchange.
 - Generate random Secret Santa assignments.
 - Prevent participants from receiving their own names.
 - Generate unique access codes for participants.
@@ -115,6 +116,13 @@ AWS SAM CLI and Docker are used to build and run the Lambda function locally for
 - The application is currently designed for local demonstration and has not been deployed to AWS.
 
 A persistent database and secure access-code delivery can be added in a future version.
+
+## 🔮 Future Improvements
+
+- Integrate a database such as Amazon DynamoDB for persistent event storage.
+- Deploy the application to AWS Cloud.
+- Implement secure participant notifications.
+- Improve the user interface with additional customisation options.
 
 ## 👩‍💻 Developer
 
